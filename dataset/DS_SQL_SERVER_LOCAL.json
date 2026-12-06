@@ -1,0 +1,17 @@
+{
+	"name": "DS_SQL_SERVER_LOCAL",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_SQL_SERVER_LOCAL",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "pk",
+			"table": "dim_customers"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

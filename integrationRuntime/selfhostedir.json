@@ -1,0 +1,7 @@
+{
+	"name": "selfhostedir",
+	"properties": {
+		"type": "SelfHosted",
+		"description": "Self Hosted Integration runtime"
+	}
+}

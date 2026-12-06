@@ -1,0 +1,16 @@
+{
+	"name": "adf-pavan-2304",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "b8a8ed81-124a-4262-a53c-23d0438441aa",
+		"tenantId": "d1adf00b-8a0c-4495-a60c-bb953435f780"
+	}
+}
