@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-pavan-2304"
+		},
+		"LS_ADLS_SQL_MIGRATION_connectionString": {
+			"value": ""
+		},
+		"LS_CSV_SRC_accountKey": {
+			"value": ""
+		},
+		"LS_PARQUET_CSV_accountKey": {
+			"value": ""
+		},
+		"LS_SQL_CSV_accountKey": {
+			"value": ""
+		},
+		"LS_SQL_MIGRATIONS_accountKey": {
+			"value": ""
+		},
+		"LS_SQL_SERVER_LOCAL_password": {
+			"value": ""
+		},
+		"LS_CSV_SRC_properties_typeProperties_url": {
+			"value": "https://adlsexcelsrc.dfs.core.windows.net/"
+		},
+		"LS_PARQUET_CSV_properties_typeProperties_url": {
+			"value": "https://adlssinkpavan.dfs.core.windows.net/"
+		},
+		"LS_SQL_CSV_properties_typeProperties_url": {
+			"value": "https://adlssinkpavan.dfs.core.windows.net/"
+		},
+		"LS_SQL_MIGRATIONS_properties_typeProperties_url": {
+			"value": "https://strgsqlmigration.dfs.core.windows.net/"
+		},
+		"LS_SQL_SERVER_LOCAL_properties_typeProperties_server": {
+			"value": "RKPC\\SQLEXPRESS"
+		},
+		"LS_SQL_SERVER_LOCAL_properties_typeProperties_database": {
+			"value": "RetailDW_Dev"
+		},
+		"LS_SQL_SERVER_LOCAL_properties_typeProperties_userName": {
+			"value": "user_pavan"
+		}
+	}
+}
