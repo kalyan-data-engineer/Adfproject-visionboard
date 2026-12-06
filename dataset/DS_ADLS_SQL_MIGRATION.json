@@ -1,0 +1,32 @@
+{
+	"name": "DS_ADLS_SQL_MIGRATION",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_ADLS_SQL_MIGRATION",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"TableName": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@concat(dataset().TableName,'_',formatDateTime(utcNow(),'yyyyMMddHHmmss'),'.parquet')",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@concat(dataset().TableName,'/',formatDateTime(utcNow(),'yyyy/mm/dd'))\n",
+					"type": "Expression"
+				},
+				"container": "sqlmigrations"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	}
+}
