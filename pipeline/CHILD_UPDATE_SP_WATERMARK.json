@@ -48,7 +48,7 @@
 			}
 		],
 		"parameters": {
-			"TAbleName": {
+			"TableName": {
 				"type": "string"
 			},
 			"TableSchema": {
