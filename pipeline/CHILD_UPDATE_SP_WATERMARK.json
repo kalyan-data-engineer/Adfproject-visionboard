@@ -20,7 +20,7 @@
 					"storedProcedureParameters": {
 						"TableName": {
 							"value": {
-								"value": "@pipeline().parameters.TAbleName",
+								"value": "@pipeline().parameters.TableName",
 								"type": "Expression"
 							},
 							"type": "String"
