@@ -181,7 +181,7 @@
 							"type": "Expression"
 						},
 						"folderPath": {
-							"value": "@concat(dataset().TableName,'/',formatDateTime(utcNow(),'yyyy/mm/dd'))\n",
+							"value": "@concat(dataset().TableName,'/',formatDateTime(utcNow(),'yyyy/MM/dd'))\n",
 							"type": "Expression"
 						},
 						"container": "sqlmigrations"
@@ -334,7 +334,7 @@
 							"storedProcedureParameters": {
 								"TableName": {
 									"value": {
-										"value": "@pipeline().parameters.TAbleName",
+										"value": "@pipeline().parameters.TableName",
 										"type": "Expression"
 									},
 									"type": "String"
@@ -365,7 +365,7 @@
 					"elapsedTimeMetric": {}
 				},
 				"parameters": {
-					"TAbleName": {
+					"TableName": {
 						"type": "string"
 					},
 					"TableSchema": {
@@ -708,7 +708,20 @@
 											"type": "PipelineReference"
 										},
 										"waitOnCompletion": true,
-										"parameters": {}
+										"parameters": {
+											"TableName": {
+												"value": "@pipeline().parameters.TableName",
+												"type": "Expression"
+											},
+											"TableSchema": {
+												"value": "@pipeline().parameters.TableSchema",
+												"type": "Expression"
+											},
+											"WatermarkColumn": {
+												"value": "@pipeline().parameters.WatermarkColumn",
+												"type": "Expression"
+											}
+										}
 									}
 								}
 							]
@@ -865,6 +878,7 @@
 								"value": "@activity('LOOKUP_ADF_WATERMARK').output.value",
 								"type": "Expression"
 							},
+							"isSequential": false,
 							"activities": [
 								{
 									"name": "EXECUTE_CHILD_PL_COPY",
@@ -913,6 +927,46 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/DS_SQL_SERVER_ONPREM')]",
 				"[concat(variables('factoryId'), '/pipelines/CHILD_PL_COPY_DATA')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/SCH_TRIGGER_SQL_ADLS')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"description": "Trigger to load tables from SQL to ADLS",
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "PL_PARENT_SQL_MIGRATION",
+							"type": "PipelineReference"
+						},
+						"parameters": {}
+					}
+				],
+				"type": "ScheduleTrigger",
+				"typeProperties": {
+					"recurrence": {
+						"frequency": "Day",
+						"interval": 1,
+						"startTime": "2026-12-06T09:39:00",
+						"endTime": "2026-12-09T09:39:00",
+						"timeZone": "India Standard Time",
+						"schedule": {
+							"minutes": [
+								15
+							],
+							"hours": [
+								15
+							]
+						}
+					}
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/PL_PARENT_SQL_MIGRATION')]"
 			]
 		}
 	]
