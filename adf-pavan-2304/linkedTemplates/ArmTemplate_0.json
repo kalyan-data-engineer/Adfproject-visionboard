@@ -878,7 +878,6 @@
 								"value": "@activity('LOOKUP_ADF_WATERMARK').output.value",
 								"type": "Expression"
 							},
-							"isSequential": false,
 							"activities": [
 								{
 									"name": "EXECUTE_CHILD_PL_COPY",
@@ -952,14 +951,13 @@
 						"frequency": "Day",
 						"interval": 1,
 						"startTime": "2026-12-06T09:39:00",
-						"endTime": "2026-12-09T09:39:00",
 						"timeZone": "India Standard Time",
 						"schedule": {
 							"minutes": [
-								15
+								55
 							],
 							"hours": [
-								15
+								10
 							]
 						}
 					}

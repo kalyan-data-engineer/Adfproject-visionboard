@@ -465,7 +465,6 @@
 								"value": "@activity('LOOKUP_ADF_WATERMARK').output.value",
 								"type": "Expression"
 							},
-							"isSequential": false,
 							"activities": [
 								{
 									"name": "EXECUTE_CHILD_PL_COPY",
@@ -919,17 +918,6 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/selfhostedir')]",
-			"type": "Microsoft.DataFactory/factories/integrationRuntimes",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"type": "SelfHosted",
-				"description": "Self Hosted Integration runtime",
-				"typeProperties": {}
-			},
-			"dependsOn": []
-		},
-		{
 			"name": "[concat(parameters('factoryName'), '/SCH_TRIGGER_SQL_ADLS')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
@@ -952,14 +940,13 @@
 						"frequency": "Day",
 						"interval": 1,
 						"startTime": "2026-12-06T09:39:00",
-						"endTime": "2026-12-09T09:39:00",
 						"timeZone": "India Standard Time",
 						"schedule": {
 							"minutes": [
-								15
+								55
 							],
 							"hours": [
-								15
+								10
 							]
 						}
 					}
@@ -968,6 +955,17 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/PL_PARENT_SQL_MIGRATION')]"
 			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/selfhostedir')]",
+			"type": "Microsoft.DataFactory/factories/integrationRuntimes",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"type": "SelfHosted",
+				"description": "Self Hosted Integration runtime",
+				"typeProperties": {}
+			},
+			"dependsOn": []
 		}
 	]
 }
